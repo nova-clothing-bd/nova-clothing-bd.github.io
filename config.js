@@ -1,5 +1,5 @@
 const SHOP = {
-  name: " নোভা-ক্লথিং-বি ডি",
+  name: "nova-clothing-bd",
   logo: "",
   phone: "01816363319",
   bkashNumber: "01874966136",
