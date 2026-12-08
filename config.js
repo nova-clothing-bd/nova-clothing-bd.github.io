@@ -1,10 +1,17 @@
 const SHOP = {
-  name: "আপনার দোকানের নাম",
-  phone: "01XXXXXXXXX",
-  bkashNumber: "",
+  name: " নাভা-ক্লথিং-বি ডি",
+  logo: "",
+  phone: "01816363319",
+  bkashNumber: "01874966136",
   deliveryDhaka: 60,
   deliveryOutside: 120,
-  whatsappNumber: "8801XXXXXXXXX"
+  whatsappNumber: "971569315945",
+  social: {
+    facebook: "https://www.facebook.com/share/1Dutnoo3mj/",
+    instagram: "",
+    youtube: "",
+    twitter: ""
+  }
 };
 
 const PRODUCTS = [
