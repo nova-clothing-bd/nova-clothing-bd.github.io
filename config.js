@@ -15,8 +15,8 @@ const SHOP = {
 };
 
 const PRODUCTS = [
-  { name: "পণ্যের নাম ১", price: 0, image: "", sizes: ["M", "L", "XL"] },
-  { name: "পণ্যের নাম ২", price: 0, image: "", sizes: ["M", "L", "XL"] },
-  { name: "পণ্যের নাম ৩", price: 0, image: "", sizes: ["M", "L", "XL"] },
-  { name: "পণ্যের নাম ৪", price: 0, image: "", sizes: ["M", "L", "XL"] }
+  { name: "কালো পাঞ্জাবি ১", price: 750, image: "panjabi-1.png", sizes: ["M"] },
+  { name: "কালো পাঞ্জাবি ২", price: 750, image: "panjabi-2.png", sizes: ["M"] },
+  { name: "কালো পাঞ্জাবি ৩", price: 750, image: "panjabi-3.png", sizes: ["M"] },
+  { name: "কালো পাঞ্জাবি ৪", price: 750, image: "panjabi-4.png", sizes: ["M"] }
 ];
