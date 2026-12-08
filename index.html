@@ -31,4 +31,168 @@
   .info { background: var(--ink); color: var(--bg); padding: 48px 0; }
   .info .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
   .info h3 { margin: 0 0 6px; font-size: 20px; }
-  .info p { margin: 0; c
+  .info p { margin: 0; color: #D6D2CA; }
+  .linkbtn { background: none; border: 0; color: #FFFFFF; font: inherit; font-weight: 700; text-decoration: underline; padding: 0; min-height: 44px; cursor: pointer; }
+  .bkash-open { display: inline-flex; align-items: center; margin-top: 8px; min-height: 44px; padding: 0 16px; border-radius: 4px; background: var(--bg); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .copy-msg { display: block; margin-top: 6px; font-size: 14px; color: #D6D2CA; }
+  footer { padding: 40px 0 48px; color: var(--muted); }
+  footer h2 { color: var(--ink); font-size: 28px; margin: 0 0 12px; }
+  .contact-line { margin: 0 0 4px; }
+  .contact-line a { color: var(--accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+  .wa-btn { display: inline-flex; align-items: center; margin-top: 12px; padding: 0 24px; text-decoration: none; }
+  .social { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .social a { color: var(--accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="bar" id="top-bar"></div>
+
+<div class="wrap">
+  <header id="shop-name" class="brand"></header>
+  <section class="hero">
+    <h1>প্রতিদিনের স্টাইল, আপনার মাপে</h1>
+    <p>ছেলেদের পোশাক। সাইজ বেছে নিয়ে WhatsApp-এ অর্ডার করুন।</p>
+  </section>
+
+  <h2>নতুন পণ্য</h2>
+  <div class="grid" id="products"></div>
+</div>
+
+<section class="info">
+  <div class="wrap">
+    <div class="cols">
+      <div id="bkash-box">
+        <h3>বিকাশে পেমেন্ট</h3>
+        <p>বিকাশ নম্বর <button type="button" class="linkbtn" id="bkash-copy"></button> -এ টাকা পাঠিয়ে TrxID আমাদের জানান।</p>
+        <a class="bkash-open" id="bkash-open">বিকাশ অ্যাপ খুলুন</a>
+        <span class="copy-msg" id="copy-msg" role="status"></span>
+      </div>
+      <div><h3>ক্যাশ অন ডেলিভারি</h3><p>পণ্য হাতে পেয়ে টাকা দিন। অর্ডারের পর আমরা ফোনে কনফার্ম করব।</p></div>
+      <div><h3>কুরিয়ারে ডেলিভারি</h3><p id="delivery-note"></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact us</h2>
+    <p class="contact-line">ফোন: <a id="contact-phone"></a></p>
+    <p class="contact-line">WhatsApp: <a id="contact-wa" target="_blank" rel="noopener"></a></p>
+    <a class="order wa-btn" id="wa-contact" target="_blank" rel="noopener">WhatsApp-এ মেসেজ করুন</a>
+    <div class="social" id="social"></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+
+<script>
+function el(tag, props, children) {
+  const e = document.createElement(tag);
+  Object.assign(e, props || {});
+  (children || []).forEach(c => e.append(c));
+  return e;
+}
+
+function orderLink(text) {
+  return "https://wa.me/" + SHOP.whatsappNumber + "?text=" + encodeURIComponent(text);
+}
+
+document.title = SHOP.name;
+
+const head = document.getElementById("shop-name");
+if (SHOP.logo) head.append(el("img", { src: SHOP.logo, alt: SHOP.name }));
+head.append(el("span", { textContent: SHOP.name }));
+
+const phoneLink = document.getElementById("contact-phone");
+phoneLink.textContent = SHOP.phone;
+phoneLink.href = "tel:" + (SHOP.phone.startsWith("0") ? "+88" + SHOP.phone : SHOP.phone);
+
+const waLink = document.getElementById("contact-wa");
+waLink.textContent = "+" + SHOP.whatsappNumber;
+waLink.href = "https://wa.me/" + SHOP.whatsappNumber;
+
+document.getElementById("wa-contact").href = "https://wa.me/" + SHOP.whatsappNumber;
+
+const SOCIAL_NAMES = { facebook: "ফেসবুক", instagram: "ইনস্টাগ্রাম", youtube: "ইউটিউব", twitter: "টুইটার" };
+const socialBox = document.getElementById("social");
+Object.keys(SOCIAL_NAMES).forEach(k => {
+  if (SHOP.social && SHOP.social[k]) {
+    socialBox.append(el("a", { href: SHOP.social[k], textContent: SOCIAL_NAMES[k], target: "_blank", rel: "noopener" }));
+  }
+});
+
+document.getElementById("delivery-note").textContent =
+  "ঢাকার ভেতরে " + SHOP.deliveryDhaka + " টাকা, ঢাকার বাইরে " + SHOP.deliveryOutside + " টাকা।";
+
+const hasBkash = SHOP.bkashNumber && SHOP.bkashNumber.trim() !== "";
+document.getElementById("bkash-box").hidden = !hasBkash;
+document.getElementById("top-bar").textContent = hasBkash
+  ? "সারা বাংলাদেশে কুরিয়ারে ডেলিভারি · বিকাশ ও ক্যাশ অন ডেলিভারি"
+  : "সারা বাংলাদেশে কুরিয়ারে ডেলিভারি · ক্যাশ অন ডেলিভারি";
+
+if (hasBkash) {
+  const copyBtn = document.getElementById("bkash-copy");
+  const msg = document.getElementById("copy-msg");
+  copyBtn.textContent = SHOP.bkashNumber;
+  copyBtn.addEventListener("click", () => {
+    const done = () => { msg.textContent = "নম্বর কপি হয়েছে। বিকাশ অ্যাপে গিয়ে পেস্ট করুন।"; };
+    const fail = () => { msg.textContent = "কপি হয়নি। নম্বরটি চেপে ধরে কপি করুন।"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHOP.bkashNumber).then(done, fail);
+    } else {
+      fail();
+    }
+  });
+
+  const openLink = document.getElementById("bkash-open");
+  if (/Android/i.test(navigator.userAgent)) {
+    const store = "https://play.google.com/store/apps/details?id=com.bKash.customerapp";
+    openLink.href = "intent://#Intent;package=com.bKash.customerapp;S.browser_fallback_url=" +
+      encodeURIComponent(store) + ";end";
+  } else {
+    openLink.hidden = true;
+  }
+}
+
+const grid = document.getElementById("products");
+
+PRODUCTS.forEach((p, i) => {
+  const pic = el("div", { className: "pic" });
+  if (p.image) {
+    pic.append(el("img", { src: p.image, alt: p.name }));
+  } else {
+    pic.textContent = "[পণ্যের ছবি]";
+  }
+
+  const hasPrice = Number(p.price) > 0;
+  const priceBox = el("div", {
+    className: hasPrice ? "price" : "price ask",
+    textContent: hasPrice ? "৳ " + p.price : "দাম জানতে মেসেজ করুন"
+  });
+
+  const selectId = "size-" + i;
+  const select = el("select", { id: selectId },
+    p.sizes.map(s => el("option", { value: s, textContent: s })));
+
+  const btn = el("button", { className: "order", type: "button", textContent: "অর্ডার করুন" });
+  btn.addEventListener("click", () => {
+    const text = "আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:\n" +
+      "পণ্য: " + p.name + "\nসাইজ: " + select.value +
+      (hasPrice ? "\nদাম: " + p.price + " টাকা" : "");
+    window.open(orderLink(text), "_blank", "noopener");
+  });
+
+  grid.append(el("article", { className: "item" }, [
+    pic,
+    el("h3", { textContent: p.name }),
+    priceBox,
+    el("label", { htmlFor: selectId, textContent: "সাইজ" }),
+    select,
+    btn
+  ]));
+});
+</script>
+</body>
+</html>
