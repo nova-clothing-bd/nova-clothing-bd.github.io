@@ -12,6 +12,8 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
   .bar { background: var(--accent); color: #fff; text-align: center; padding: 10px 20px; font-size: 14px; }
   header { padding: 20px 0; font-size: 26px; font-weight: 700; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
   .hero { padding: 24px 0 48px; }
   .hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.3; margin: 0 0 12px; }
   .hero p { font-size: 18px; color: var(--muted); max-width: 520px; margin: 0; }
@@ -31,6 +33,8 @@
   .info h3 { margin: 0 0 6px; font-size: 20px; }
   .info p { margin: 0; color: #D6D2CA; }
   footer { padding: 32px 0 40px; color: var(--muted); }
+  .social { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .social a { color: var(--accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -39,7 +43,7 @@
 <div class="bar" id="top-bar"></div>
 
 <div class="wrap">
-  <header id="shop-name"></header>
+  <header id="shop-name" class="brand"></header>
   <section class="hero">
     <h1>প্রতিদিনের স্টাইল, আপনার মাপে</h1>
     <p>ছেলেদের পোশাক। সাইজ বেছে নিয়ে WhatsApp-এ অর্ডার করুন।</p>
@@ -60,7 +64,10 @@
 </section>
 
 <footer>
-  <div class="wrap" id="footer-text"></div>
+  <div class="wrap">
+    <div id="footer-text"></div>
+    <div class="social" id="social"></div>
+  </div>
 </footer>
 
 <script src="config.js"></script>
@@ -78,8 +85,22 @@ function orderLink(text) {
 }
 
 document.title = SHOP.name;
-document.getElementById("shop-name").textContent = SHOP.name;
-document.getElementById("footer-text").textContent = SHOP.name + " · ফোন: " + SHOP.phone;
+
+const head = document.getElementById("shop-name");
+if (SHOP.logo) head.append(el("img", { src: SHOP.logo, alt: SHOP.name }));
+head.append(el("span", { textContent: SHOP.name }));
+
+document.getElementById("footer-text").textContent =
+  SHOP.name + " · ফোন: " + SHOP.phone + " · WhatsApp: +" + SHOP.whatsappNumber;
+
+const SOCIAL_NAMES = { facebook: "ফেসবুক", instagram: "ইনস্টাগ্রাম", youtube: "ইউটিউব", twitter: "টুইটার" };
+const socialBox = document.getElementById("social");
+Object.keys(SOCIAL_NAMES).forEach(k => {
+  if (SHOP.social && SHOP.social[k]) {
+    socialBox.append(el("a", { href: SHOP.social[k], textContent: SOCIAL_NAMES[k], target: "_blank", rel: "noopener" }));
+  }
+});
+
 document.getElementById("delivery-note").textContent =
   "ঢাকার ভেতরে " + SHOP.deliveryDhaka + " টাকা, ঢাকার বাইরে " + SHOP.deliveryOutside + " টাকা।";
 
@@ -132,4 +153,4 @@ PRODUCTS.forEach((p, i) => {
 });
 </script>
 </body>
-  </html>
+</html>
