@@ -6,6 +6,7 @@ const SHOP = {
   deliveryDhaka: 60,
   deliveryOutside: 120,
   whatsappNumber: "971569315945",
+  catalogUrl: "https://wa.me/c/971569315945",
   social: {
     facebook: "https://www.facebook.com/share/1Dutnoo3mj/",
     instagram: "",
@@ -13,10 +14,3 @@ const SHOP = {
     twitter: ""
   }
 };
-
-const PRODUCTS = [
-  { name: "কালো পাঞ্জাবি ১", price: 750, image: "panjabi-1.png", sizes: ["M"] },
-  { name: "কালো পাঞ্জাবি ২", price: 750, image: "panjabi-2.png", sizes: ["M"] },
-  { name: "কালো পাঞ্জাবি ৩", price: 750, image: "panjabi-3.png", sizes: ["M"] },
-  { name: "কালো পাঞ্জাবি ৪", price: 750, image: "panjabi-4.png", sizes: ["M"] }
-];
