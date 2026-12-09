@@ -1,4 +1,4 @@
-  <!doctype html>
+<!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8">
@@ -174,24 +174,6 @@ if (hasBkash) {
     openLink.hidden = true;
   }
 }
-</script>
-</body>
-</html>.addEventListener("click", () => {
-    const text = "আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:\n" +
-      "পণ্য: " + p.name + "\nসাইজ: " + select.value +
-      (hasPrice ? "\nদাম: " + p.price + " টাকা" : "");
-    window.open(orderLink(text), "_blank", "noopener");
-  });
-
-  grid.append(el("article", { className: "item" }, [
-    pic,
-    el("h3", { textContent: p.name }),
-    priceBox,
-    el("label", { htmlFor: selectId, textContent: "সাইজ" }),
-    select,
-    btn
-  ]));
-});
 </script>
 </body>
 </html>
