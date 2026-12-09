@@ -1,4 +1,4 @@
-<!doctype html>
+  <!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8">
@@ -6,7 +6,7 @@
 <title>দোকান</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --accent: #0F5C5C; --ink: #1B1F23; --muted: #4A4E52; --bg: #F5F2EC; --card: #D9D2C5; }
+  :root { --accent: #0F5C5C; --ink: #1B1F23; --muted: #4A4E52; --bg: #F5F2EC; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Hind Siliguri', system-ui, sans-serif; line-height: 1.5; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -25,17 +25,12 @@
   .tagline { margin: 0; font-size: clamp(20px, 3.4vw, 30px); font-weight: 600; color: var(--accent); }
   .sub { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
 
-  .products-title { margin: 48px 0 24px; font-size: 30px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; padding-bottom: 56px; }
-  .item { display: flex; flex-direction: column; gap: 10px; }
-  .pic { height: 280px; background: var(--card); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--muted); overflow: hidden; }
-  .pic img { width: 100%; height: 100%; object-fit: cover; }
-  .item h3 { margin: 0; font-size: 18px; }
-  .price { font-size: 18px; font-weight: 700; color: var(--accent); }
-  .price.ask { font-size: 15px; font-weight: 500; color: var(--muted); }
-  label { font-size: 14px; color: var(--muted); }
-  select { min-height: 44px; font: inherit; padding: 0 10px; border: 1.5px solid var(--ink); border-radius: 4px; background: transparent; color: var(--ink); }
-  .order { min-height: 48px; border: 0; border-radius: 4px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .catalog { padding: 56px 20px; text-align: center; max-width: 760px; margin: 0 auto; }
+  .catalog h2 { font-size: 30px; margin: 0 0 12px; }
+  .catalog p { margin: 0 0 20px; font-size: 18px; color: var(--muted); }
+  .order { min-height: 52px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; padding: 0 28px; text-decoration: none; }
+  .hint { margin-top: 16px !important; font-size: 15px !important; }
+
   .info { background: var(--ink); color: var(--bg); padding: 48px 0; }
   .info .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
   .info h3 { margin: 0 0 6px; font-size: 20px; }
@@ -47,7 +42,7 @@
   footer h2 { color: var(--ink); font-size: 28px; margin: 0 0 12px; }
   .contact-line { margin: 0 0 4px; }
   .contact-line a { color: var(--accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
-  .wa-btn { display: inline-flex; align-items: center; margin-top: 12px; padding: 0 24px; text-decoration: none; }
+  .wa-btn { margin-top: 12px; }
   .social { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .social a { color: var(--accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
   [hidden] { display: none !important; }
@@ -72,14 +67,16 @@
     <h1 id="banner-name"></h1>
     <div class="rule"></div>
     <p class="tagline">ছেলেদের পোশাক</p>
-    <p class="sub">সাইজ বেছে নিয়ে WhatsApp-এ অর্ডার করুন।</p>
+    <p class="sub">ছবি দেখে বেছে নিন, WhatsApp-এ অর্ডার করুন।</p>
   </div>
 </section>
 
-<div class="wrap">
-  <h2 class="products-title">নতুন পণ্য</h2>
-  <div class="grid" id="products"></div>
-</div>
+<section class="catalog">
+  <h2>আমাদের পণ্য</h2>
+  <p>সব পণ্যের ছবি, দাম ও সাইজ আমাদের WhatsApp ক্যাটালগে দেখুন।</p>
+  <a class="order" id="catalog-btn" target="_blank" rel="noopener">সব পণ্য দেখুন</a>
+  <p class="hint">পছন্দের পণ্য পেলে WhatsApp-এ মেসেজ করে অর্ডার করুন।</p>
+</section>
 
 <section class="info">
   <div class="wrap">
@@ -116,10 +113,6 @@ function el(tag, props, children) {
   return e;
 }
 
-function orderLink(text) {
-  return "https://wa.me/" + SHOP.whatsappNumber + "?text=" + encodeURIComponent(text);
-}
-
 document.title = SHOP.name;
 document.getElementById("banner-name").textContent = SHOP.name;
 
@@ -127,15 +120,19 @@ const head = document.getElementById("shop-name");
 if (SHOP.logo) head.append(el("img", { src: SHOP.logo, alt: SHOP.name }));
 head.append(el("span", { textContent: SHOP.name }));
 
+const waChat = "https://wa.me/" + SHOP.whatsappNumber;
+const catalogUrl = SHOP.catalogUrl && SHOP.catalogUrl.trim() !== "" ? SHOP.catalogUrl : waChat;
+document.getElementById("catalog-btn").href = catalogUrl;
+
 const phoneLink = document.getElementById("contact-phone");
 phoneLink.textContent = SHOP.phone;
 phoneLink.href = "tel:" + (SHOP.phone.startsWith("0") ? "+88" + SHOP.phone : SHOP.phone);
 
 const waLink = document.getElementById("contact-wa");
 waLink.textContent = "+" + SHOP.whatsappNumber;
-waLink.href = "https://wa.me/" + SHOP.whatsappNumber;
+waLink.href = waChat;
 
-document.getElementById("wa-contact").href = "https://wa.me/" + SHOP.whatsappNumber;
+document.getElementById("wa-contact").href = waChat;
 
 const SOCIAL_NAMES = { facebook: "ফেসবুক", instagram: "ইনস্টাগ্রাম", youtube: "ইউটিউব", twitter: "টুইটার" };
 const socialBox = document.getElementById("social");
@@ -177,29 +174,9 @@ if (hasBkash) {
     openLink.hidden = true;
   }
 }
-
-const grid = document.getElementById("products");
-
-PRODUCTS.forEach((p, i) => {
-  const pic = el("div", { className: "pic" });
-  if (p.image) {
-    pic.append(el("img", { src: p.image, alt: p.name }));
-  } else {
-    pic.textContent = "[পণ্যের ছবি]";
-  }
-
-  const hasPrice = Number(p.price) > 0;
-  const priceBox = el("div", {
-    className: hasPrice ? "price" : "price ask",
-    textContent: hasPrice ? "৳ " + p.price : "দাম জানতে মেসেজ করুন"
-  });
-
-  const selectId = "size-" + i;
-  const select = el("select", { id: selectId },
-    p.sizes.map(s => el("option", { value: s, textContent: s })));
-
-  const btn = el("button", { className: "order", type: "button", textContent: "অর্ডার করুন" });
-  btn.addEventListener("click", () => {
+</script>
+</body>
+</html>.addEventListener("click", () => {
     const text = "আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:\n" +
       "পণ্য: " + p.name + "\nসাইজ: " + select.value +
       (hasPrice ? "\nদাম: " + p.price + " টাকা" : "");
